@@ -10,3 +10,15 @@ body>nav.edition-nav{display:flex;align-items:center;justify-content:space-betwe
 #text .page-anchor::before{content:"-" attr(id) "-";display:inline-block;color:green!important;font-size:14px!important;font-weight:bold!important;font-style:normal;line-height:1.6;margin:0 .35em;white-space:nowrap;vertical-align:baseline}
 #text .page-anchor:target::before{outline:1px solid #508d54}
 @media(max-width:600px){body>nav.edition-nav{gap:5px 12px}.edition-settings{gap:12px}}
+
+/* Untransferred collation punctuation review */
+#text p[data-collation-review="unpunctuated"] {
+  background-color: #fff2a6 !important;
+  border-radius: 3px;
+  box-shadow: inset 3px 0 #dfae27;
+  scroll-margin-top: 24px;
+}
+#text p[data-collation-review="unpunctuated"]:target {
+  outline: 2px solid #af7900;
+  outline-offset: 2px;
+}
