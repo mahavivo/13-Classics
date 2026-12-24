@@ -31,3 +31,49 @@
   else ready();
   window.addEventListener('storage', event => { if (event.key === key) { read(); apply(); } });
 })();
+
+(() => {
+  'use strict';
+  const selector = '#text :is(.correction, .sus)[data-tooltip]';
+  const gap = 12;
+  const inset = 5;
+  let tooltip;
+  let active;
+
+  function hide() {
+    if (tooltip) tooltip.hidden = true;
+    active = null;
+  }
+
+  function point(event) {
+    if (event.pointerType === 'touch' || !(event.target instanceof Element)) return;
+    const mark = event.target.closest(selector);
+    if (!mark) {
+      hide();
+      return;
+    }
+    if (!tooltip) {
+      tooltip = document.createElement('div');
+      tooltip.id = 'experimental-reading-tooltip';
+      tooltip.setAttribute('role', 'tooltip');
+      document.body.append(tooltip);
+    }
+    if (mark !== active) {
+      active = mark;
+      tooltip.textContent = mark.dataset.tooltip;
+      tooltip.hidden = false;
+    }
+    const { width, height } = tooltip.getBoundingClientRect();
+    const maxLeft = document.documentElement.clientWidth - width - inset;
+    tooltip.style.left = Math.max(inset, Math.min(event.clientX + gap, maxLeft)) + 'px';
+    tooltip.style.top = Math.max(inset, event.clientY - height - gap) + 'px';
+  }
+
+  document.addEventListener('pointerover', point);
+  document.addEventListener('pointermove', point);
+  document.addEventListener('pointerout', event => {
+    if (active?.contains(event.target) && !active.contains(event.relatedTarget)) hide();
+  });
+  document.addEventListener('scroll', hide, true);
+  window.addEventListener('resize', hide);
+})();

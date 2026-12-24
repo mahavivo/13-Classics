@@ -74,3 +74,40 @@ body.collation #text,body.collation #text p{font-size:14px!important;font-weight
 #text #annotation-popup .annotation-content,#text #annotation-popup .annotation-content *{font-size:14px!important;font-weight:400;line-height:1.6!important;text-indent:0}
 #text #annotation-popup .annotation-content p{margin:0}
 #text .collation-ref a[href^="#"]{cursor:pointer}
+
+/* Experimental readings and unresolved variants from the edition comparison. */
+#text .correction {
+  background-color: #ffd6e2 !important;
+  color: #2b1420 !important;
+  position: relative;
+  cursor: text;
+}
+#text .correction::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(-.16em - 1px);
+  border-bottom: 1px dotted red;
+  pointer-events: none;
+}
+#text .sus {
+  background-color: #ffff00 !important;
+  color: #241d08 !important;
+  cursor: text;
+}
+#experimental-reading-tooltip {
+  position: fixed;
+  z-index: 3000;
+  max-width: min(24rem, calc(100vw - 10px));
+  box-sizing: border-box;
+  padding: .3rem .55rem;
+  border: 1px solid #1c2028;
+  border-radius: 4px;
+  background: #282d37;
+  color: white;
+  box-shadow: 0 2px 8px #16192342;
+  font: 14px/1.5 system-ui, "Microsoft YaHei", sans-serif;
+  text-align: left;
+  pointer-events: none;
+}
+#experimental-reading-tooltip[hidden] { display: none; }
